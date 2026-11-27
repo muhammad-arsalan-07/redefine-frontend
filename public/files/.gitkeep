@@ -1,0 +1,5 @@
+# Place the approved 2026 OEP calendar PDF here as:
+#   re-define-2026-oep-calendar.pdf
+#
+# The homepage download becomes a real link automatically once the file exists.
+# Until then it is hidden in production and shown as "PDF pending" in review mode.

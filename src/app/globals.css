@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+
+/*
+ * RE-DEFINE design tokens — blueprint section 10.2–10.6.
+ * Navy + gold are the brand identity. Indigo/violet/lavender are supporting
+ * accents only. Gold is always a fill (with navy text), never text on white.
+ */
+@theme {
+  /* Brand — navy */
+  --color-navy-950: #07142a;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #12294b;
+  --color-navy-700: #1b3a66;
+
+  /* Brand — gold */
+  --color-gold-500: #fddc01;
+  --color-gold-600: #f3c300;
+  --color-gold-100: #fff8cc;
+
+  /* Supporting accents (from the DOCX) */
+  --color-indigo-600: #5b5fef;
+  --color-violet-500: #8b5cf6;
+  --color-lavender-50: #f6f7fc;
+  --color-lavender-100: #ede9fe;
+
+  /* Statistics card accents (CR-01c) */
+  --color-stat-star-tint: #e0f7fa;
+  --color-stat-star-strong: #0e7490;
+  --color-stat-id-tint: #e6f9ef;
+  --color-stat-id-strong: #15803d;
+  --color-stat-pin-tint: #e8f1fd;
+  --color-stat-pin-strong: #1d4ed8;
+
+  /* Neutrals */
+  --color-ink: #1e293b;
+  --color-muted: #475569;
+  --color-line: #e2e8f0;
+  --color-surface: #f8fafc;
+
+  /* Status */
+  --color-success: #16a34a;
+  --color-warn: #d97706;
+  --color-danger: #dc2626;
+  --color-info: #5b5fef;
+
+  /* Elevation — blueprint section 10.4 */
+  --shadow-sm: 0 1px 2px rgba(11, 31, 58, 0.06);
+  --shadow-md: 0 8px 24px rgba(11, 31, 58, 0.08);
+  --shadow-lg: 0 16px 40px rgba(11, 31, 58, 0.14);
+  --shadow-stat: 0 2px 12px rgba(11, 31, 58, 0.06);
+  --shadow-stat-hover: 0 6px 18px rgba(11, 31, 58, 0.1);
+
+  /* Radius scale — 8 / 12 / 16 px, plus full pills */
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+}
+
+@theme inline {
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif;
+  --font-heading:
+    var(--font-montserrat), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading text-navy-900;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.1;
+    font-weight: 800;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    line-height: 1.3;
+    font-weight: 700;
+  }
+
+  h4 {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-indigo-600);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-gold-500);
+    color: var(--color-navy-900);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
